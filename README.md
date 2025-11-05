@@ -1,6 +1,5 @@
 # sgdu - Simple Go Disk Usage
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/diaz3618/sgdu)](https://goreportcard.com/report/github.com/diaz3618/sgdu)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/diaz3618/sgdu)](https://github.com/diaz3618/sgdu)
 
