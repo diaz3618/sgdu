@@ -11,12 +11,28 @@ Sometimes you just want to quickly see how much space is left on your disks with
 
 ## Installation
 
+### Quick Install (Recommended)
+
+```bash
+git clone https://github.com/diaz3618/sgdu.git
+cd sgdu
+./install.sh
+```
+
+The install script will:
+- Detect your Linux distribution
+- Install Go if not already installed
+- Download dependencies and build the binary
+- Create a symlink in `/usr/local/bin` for global access
+
+### Manual Install
+
 Build from source:
 
 ```bash
 git clone https://github.com/diaz3618/sgdu.git
 cd sgdu
-go build -o sgdu ./cmd/sgdu
+go build -o sgdu cmd/sgdu/*.go
 ```
 
 Or using make:
@@ -24,6 +40,12 @@ Or using make:
 ```bash
 make build
 sudo make install  # installs to /usr/local/bin
+```
+
+### Uninstall
+
+```bash
+./uninstall.sh
 ```
 
 ## Usage
