@@ -60,6 +60,26 @@ const (
 	BlockEmpty       = " "
 )
 
+func CreatePieChart(usedPercent float64, width int) string {
+	if width < 10 {
+		width = 10
+	}
+	totalSegments := 10
+	filled := int(usedPercent / 100.0 * float64(totalSegments))
+	if filled > totalSegments {
+		filled = totalSegments
+	}
+	pie := ""
+	for i := 0; i < totalSegments; i++ {
+		if i < filled {
+			pie += Colorize("◉", GetUsageColor(usedPercent))
+		} else {
+			pie += Colorize("○", Dim)
+		}
+	}
+	return pie
+}
+
 func FormatBytes(bytes uint64) string {
 	const unit = 1024
 	if bytes < unit {
@@ -79,13 +99,13 @@ func FormatBytes(bytes uint64) string {
 func GetUsageColor(percent float64) string {
 	switch {
 	case percent >= 90:
-		return BrightRed
+		return Red
 	case percent >= 75:
-		return BrightYellow
-	case percent >= 50:
 		return Yellow
+	case percent >= 50:
+		return Cyan
 	default:
-		return BrightGreen
+		return Green
 	}
 }
 
@@ -118,9 +138,9 @@ func CreateBox(title string, content []string, width int) string {
 	rightPad := width - titleLen - 2 - leftPad
 	
 	topLine := fmt.Sprintf("%s%s%s %s%s %s%s%s",
-		BrightCyan, BoxTopLeft,
+		Blue, BoxTopLeft,
 		strings.Repeat(BoxHorizontal, leftPad),
-		BrightWhite+Bold, title, BrightCyan,
+		White+Bold, title, Blue,
 		strings.Repeat(BoxHorizontal, rightPad),
 		BoxTopRight+Reset)
 	
@@ -139,14 +159,14 @@ func CreateBox(title string, content []string, width int) string {
 			}
 		}
 		lines = append(lines, fmt.Sprintf("%s%s%s %s%s %s%s%s",
-			BrightCyan, BoxVertical, Reset,
+			Blue, BoxVertical, Reset,
 			line,
 			strings.Repeat(" ", padding),
-			BrightCyan, BoxVertical, Reset))
+			Blue, BoxVertical, Reset))
 	}
 
 	bottomLine := fmt.Sprintf("%s%s%s%s%s",
-		BrightCyan, BoxBottomLeft,
+		Blue, BoxBottomLeft,
 		strings.Repeat(BoxHorizontal, width),
 		BoxBottomRight, Reset)
 	
@@ -156,9 +176,21 @@ func CreateBox(title string, content []string, width int) string {
 }
 
 func CreateHeader(text string) string {
-	return fmt.Sprintf("\n%s%s╔═══════════════════════════════╗%s", BrightMagenta, Bold, Reset) +
-		fmt.Sprintf("\n%s%s║  %-27s  ║%s", BrightMagenta, Bold, text, Reset) +
-		fmt.Sprintf("\n%s%s╚═══════════════════════════════╝%s\n", BrightMagenta, Bold, Reset)
+	textLen := len(stripANSI(text))
+	if textLen < 25 {
+		textLen = 25
+	}
+	width := textLen + 4
+	
+	actualTextLen := len(stripANSI(text))
+	leftPad := (width - actualTextLen) / 2
+	rightPad := width - actualTextLen - leftPad
+	
+	border := strings.Repeat("═", width)
+	
+	return fmt.Sprintf("\n%s%s╔%s╗%s", Blue, Bold, border, Reset) +
+		fmt.Sprintf("\n%s%s║%s%s%s║%s", Blue, Bold, strings.Repeat(" ", leftPad), text, strings.Repeat(" ", rightPad), Reset) +
+		fmt.Sprintf("\n%s%s╚%s╝%s\n", Blue, Bold, border, Reset)
 }
 
 func CreateSeparator(width int, style string) string {

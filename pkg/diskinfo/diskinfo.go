@@ -21,6 +21,10 @@ type DiskInfo struct {
 }
 
 func GetAllDisks() ([]DiskInfo, error) {
+	return GetAllDisksWithFilter(true)
+}
+
+func GetAllDisksWithFilter(skipPseudo bool) ([]DiskInfo, error) {
 	var disks []DiskInfo
 
 	file, err := os.Open("/proc/mounts")
@@ -44,7 +48,7 @@ func GetAllDisks() ([]DiskInfo, error) {
 		mountPoint := fields[1]
 		fsType := fields[2]
 
-		if shouldSkipFilesystem(device, fsType, mountPoint) {
+		if skipPseudo && shouldSkipFilesystem(device, fsType, mountPoint) {
 			continue
 		}
 
